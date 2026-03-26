@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "454670244504",
+    "project_id": "studentchatbot-1aeb8",
+    "storage_bucket": "studentchatbot-1aeb8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:454670244504:android:f28e21efb32ef0e7bd0eed",
+        "android_client_info": {
+          "package_name": "com.studentchatbot.user_mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "454670244504-kvchd3o2r3j2e3dffac0o1uf5n15439c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCncyzcMWNCgRuoSY2aEuUZRJZwWvHqIWI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "454670244504-kvchd3o2r3j2e3dffac0o1uf5n15439c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

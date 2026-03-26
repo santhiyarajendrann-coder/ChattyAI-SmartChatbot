@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Allow users to read intents, but only admins to write
+    match /intents/{intentId} {
+      allow read: if true; // In production, consider limiting this to authenticated users
+      allow write: if isAdmin();
+    }
+    
+    // Configs - sensitive data like API keys
+    match /configs/app_configs {
+      allow read: if true; // App needs to read Gemini Key
+      allow write: if isAdmin();
+    }
+    
+    // Users collection - users can read/write their own data
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+      
+      // Chat sessions subcollection - users can manage their own chat sessions
+      match /chatSessions/{sessionId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null && request.auth.uid == userId;
+        allow update: if request.auth != null && request.auth.uid == userId;
+        allow delete: if request.auth != null && request.auth.uid == userId;
+        
+        // Messages subcollection - users can manage messages in their own sessions
+        match /messages/{messageId} {
+          allow read: if request.auth != null && request.auth.uid == userId;
+          allow create: if request.auth != null && request.auth.uid == userId;
+          allow update: if request.auth != null && request.auth.uid == userId;
+          allow delete: if request.auth != null && request.auth.uid == userId;
+        }
+      }
+    }
+    
+    // Helper function to check if the user is an admin
+    function isAdmin() {
+      // In a real app, you would check a custom claim or a specialized 'admins' collection
+      // For this setup, we'll assume any authenticated user with a specific email or role
+      return request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email.matches('.*@admin.com')
+      );
+    }
+  }
+}
